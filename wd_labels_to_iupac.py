@@ -1,8 +1,10 @@
 """
 Wikidata-Labels-to-IUPAC-Converter (WLIC)
 
-Converts chemical labels from Wikidata to IUPAC names using OPSIN.
-Validates results by comparing InChIKeys.
+Selects English Wikidata chemical labels that OPSIN parses to a structure
+whose InChIKey matches the item's Wikidata InChIKey. OPSIN converts names to
+structures; the retained labels are names OPSIN can parse (IUPAC-style, but
+also trivial, CAS-style or salt names), not necessarily IUPAC names.
 
 Author: Adriano Rutz
 License: MIT (code) and CC0 (data)
@@ -446,7 +448,7 @@ class ResultExporter:
     def _export_metadata(self) -> None:
         metadata = {
             "title": "Wikidata-Labels-to-IUPAC Conversion Dataset",
-            "description": "Conversion of Wikidata labels to IUPAC names using OPSIN with InChIKey validation",
+            "description": "Wikidata English chemical labels that OPSIN parses to a structure whose InChIKey matches the item's Wikidata InChIKey (not necessarily IUPAC names)",
             "version": __version__,
             "creators": [
                 {
@@ -519,7 +521,7 @@ class ResultExporter:
         )
         content = f"""# Wikidata-Labels-to-IUPAC Dataset
 
-Conversion of Wikidata chemical labels to structures using OPSIN with InChIKey validation.
+English Wikidata labels that OPSIN parses to a structure whose InChIKey matches the item's Wikidata InChIKey. The labels are not necessarily IUPAC names: they include trivial, CAS-style and salt names that OPSIN can parse.
 
 ## Statistics
 
@@ -528,6 +530,18 @@ Conversion of Wikidata chemical labels to structures using OPSIN with InChIKey v
 - Matches: {stats['inchikey_matches']:,}
 - Success rate: {rate:.2f}%
 - Date: {time.strftime('%Y-%m-%d', time.gmtime())}
+
+"Total input" is the number of unique lowercased English labels returned by
+the SPARQL query, after dropping invalid InChIKeys and labels whose rows carry
+conflicting InChIKeys (only the first InChIKey seen is kept). "Success rate"
+is matches / total input. It measures how many labels OPSIN parses to the same
+InChIKey as Wikidata, not IUPAC-name correctness.
+
+## Provenance
+
+- Script version: {__version__}
+- SPARQL endpoint: {self.config.sparql_endpoint} (live, unpinned; re-running gives different counts)
+- Query date: {time.strftime('%Y-%m-%d', time.gmtime())}
 
 ## Files
 
