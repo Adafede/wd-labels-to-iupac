@@ -1,6 +1,6 @@
 {
   "title": "Wikidata-Labels-to-IUPAC Conversion Dataset",
-  "description": "Conversion of Wikidata labels to IUPAC names using OPSIN with InChIKey validation",
+  "description": "Wikidata English chemical labels that OPSIN parses to a structure whose InChIKey matches the item's Wikidata InChIKey (not necessarily IUPAC names)",
   "license": "MIT",
   "notes": "This is a mixed-license upload. Dataset and metadata are released under CC0-1.0; scripts and utilities are licensed under MIT.",
   "upload_type": "software",
