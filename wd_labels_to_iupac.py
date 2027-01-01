@@ -374,8 +374,8 @@ class ResultExporter:
         self._export_statistics(stats, len(original))
         self._export_metadata()
         self._export_original(original)
-        self._create_readme(stats, original)
         self._compress_large_files()
+        self._create_readme(stats, original)
 
         self.logger.info(f"Exported to {self.output_dir}")
 
@@ -545,8 +545,8 @@ InChIKey as Wikidata, not IUPAC-name correctness.
 
 ## Files
 
-- `chemical_matches.csv/json`: Successful conversions
-- `wikidata_reference.csv`: Original Wikidata data
+- `{self._exported_name("chemical_matches.csv")}`, `{self._exported_name("chemical_matches.json")}`: Successful conversions
+- `{self._exported_name("wikidata_reference.csv")}`: Original Wikidata data
 - `statistics.json`: Processing statistics
 - `.zenodo.json`: Dataset metadata
 
@@ -569,6 +569,10 @@ Adriano Rutz. ({time.strftime('%Y', time.gmtime())}). Wikidata-Labels-to-IUPAC C
 """
         with open(self.output_dir / "README.md", "w") as f:
             f.write(content)
+
+    def _exported_name(self, name: str) -> str:
+        """Return the archive name if the file was compressed."""
+        return name if (self.output_dir / name).exists() else f"{name}.tar.gz"
 
     def _compress_large_files(self, min_size_mb: float = 50.0) -> None:
         """Compress large CSV/JSON files individually as .tar.gz archives."""
