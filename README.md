@@ -25,7 +25,7 @@ version 0.0.2; the data have not been regenerated with it. The input is a live,
 unpinned SPARQL query against the endpoint configured in the script
 (currently `https://qlever.dev/api/wikidata`; the v0.0.1 configuration is not
 in this repository's git history), so re-running the script gives different
-counts. The committed `wikidata_reference.csv` is the snapshot that was used.
+counts. The committed `wikidata_reference.csv.tar.gz` is the snapshot that was used.
 
 ## Files
 
