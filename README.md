@@ -29,8 +29,8 @@ counts. The committed `wikidata_reference.csv` is the snapshot that was used.
 
 ## Files
 
-- `chemical_matches.csv/json`: Successful conversions
-- `wikidata_reference.csv`: Original Wikidata data
+- `chemical_matches.csv.tar.gz`, `chemical_matches.json.tar.gz`: Successful conversions
+- `wikidata_reference.csv.tar.gz`: Original Wikidata data
 - `statistics.json`: Processing statistics
 - `.zenodo.json`: Dataset metadata
 
